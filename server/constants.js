@@ -17,9 +17,16 @@ const TYPES = {
   adm: ['Office admin', 'internal', 0],
   idl: ['No work assigned', 'idle', 0],
 };
+
 const CATS = {
   delivery: 'Client delivery', review: 'Review', coord: 'Client follow-up', helping: 'Helping colleagues',
   rework: 'Rework', waiting: 'Waiting on client', internal: 'Internal', idle: 'No work assigned',
 };
-const DEFAULTS = { hoursPerDay: 8, hoursPerMonth: 200, lockDays: 3 };
-module.exports = { TYPES, CATS, DEFAULTS };
+
+// Allocated work: status choices staff pick from.
+const TASK_STATUS = { not_started: 'Not started', in_process: 'In process', completed: 'Completed' };
+
+// redAfterDays: overdue work turns orange from day 1 and red once it is more than this many days late.
+const DEFAULTS = { hoursPerDay: 8, hoursPerMonth: 200, lockDays: 3, redAfterDays: 3 };
+
+module.exports = { TYPES, CATS, DEFAULTS, TASK_STATUS };

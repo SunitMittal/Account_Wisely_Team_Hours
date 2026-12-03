@@ -61,6 +61,8 @@ npm run dev:client        # screens on http://localhost:5173
 - Every change request must carry the header `X-Requested-With: teamhours`; with the SameSite cookie this blocks
   cross-site requests.
 - Deactivating a user, changing their access or resetting their password ends their open sessions immediately.
+- Locked out of every administrator account? Run `node server/reset-admin.js <username> <new password>` from the
+  project folder (or Render > Shell). Changing `ADMIN_PASSWORD` does nothing once the first administrator exists.
 - The failed-login counter is held in memory, so it assumes a single server instance.
 - Tested against a MongoDB-compatible test database. Run it once against a test database on Atlas before staff use it.
 - Back up the `teamhours` database with Atlas backups or a scheduled `mongodump`.
